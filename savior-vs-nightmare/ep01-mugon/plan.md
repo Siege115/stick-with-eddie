@@ -1,54 +1,24 @@
-# Savior vs Nightmare, Ep 1: tools, budget, open points
+# Savior vs Nightmare, Ep 1: how it is made
 
-Status: waiting for the owner's budget approval. Nothing generated, nothing spent.
-Prices are live Higgsfield quotes taken 2026-12-24 (1 image at 2K, 8 s video clips). Per-second figures are derived from the 8 s quotes.
+Status: built with free tools only. No credits spent on images, video, voice or sound.
+Not posted. Posting needs the owner's explicit OK.
 
-## Video options for 92 s, one take each
-| Model | 8 s quote | 92 s |
-|---|---|---|
-| MiniMax H3 (2K) | 16 | 184 |
-| Kling 4.5 Preview, 1080p | 20 | 230 |
-| MAGI-2, 1080p | 20 | 230 |
-| Seedance 2.6 Flash, 1080p | 24 | 276 |
-| Seedance 2.6, 720p | 56 | 644 |
-| Seedance 2.6, 1080p | 128 | 1,472 |
+The owner dropped the paid generators on 2026-12-24 ("just create the videos however you can"), so the whole episode is real 3D animation made in code.
 
-Plan: Kling 4.5 for the Shot 4 test, because it takes a start frame, an end frame and reference images (needed by Script 8). Quality on this style is untested.
+## Build
+Run from the repo root (needs the Kokoro and Whisper files in `models/`, and `npm i --no-save @fontsource/anton @fontsource/montserrat`).
+1. `python film/voice.py audio/svn01` : narrator and Eddie's whisper (local Kokoro voices, not clones)
+2. `python film/timeline.py audio/svn01/voice.json film/timeline.json` : shot lengths follow the voice
+3. `python film/audio.py film/timeline.json audio/svn01 audio/svn01/mix.wav` : every effect and all music, synthesised
+4. In `film/`: `node render.mjs stills <dir> 540 "4:2.5,7:4.7"` for checks, `node render.mjs film <partsdir> 1080 <worker> <workers>` for the picture (run several workers; finished parts are skipped)
+5. `film/assemble.sh <partsdir> <mix.wav> <out.mp4>`
 
-## Budget (credits)
-| Step | Sum | Credits |
-|---|---|---|
-| 5 sheets | 5 x 1.75 | 8.75 |
-| Shot 4 test | 8 s video 20 + 2 keyframes 3.5 | 23.5 |
-| Other 11 shots | 84 s x 2.5 | 210 |
-| Keyframes | 11 x 1.75 | 19.25 |
-| Narration | quoted | 6.7 |
-| Eddie's whisper | estimate | 1 |
-| Music, 92 s | quoted | 13.4 |
-| About 15 sound effects | 15 x 2.4, count is an estimate | 36 |
-| **Total, one take each** | | **about 319** |
-| One retry of every shot | + 230 | about 549 |
-| Two retries of every shot (Script 14 maximum) | + 460 | about 779 |
-
-Sheet and keyframe retries are 1.75 each and not included.
-
-## Shot timing check
-| Shot | Seconds | Words | Words per second |
-|---|---|---|---|
-| 1 | 5 | 12 | 2.4 |
-| 2 | 7 | 18 | 2.6 |
-| 3 | 7 | 17 | 2.4 |
-| 4 | 8 | 17 | 2.1 |
-| 5 | 7 | 15 | 2.1 |
-| 6 | 7 | 7 | 1.0 |
-| 7 | 9 | 14 | 1.6 |
-| 8 | 8 | 18 | 2.3 |
-| 9 | 6 | 12 | 2.0 |
-| 10 | 9 | 18 | 2.0 |
-| 11 | 5 | 9 | 1.8 |
-| 12 | 14 | 32 | 2.3 |
-
-Shots 1-3 are the tight ones for a slow narrator with pauses (Script 12). Record narration first, then set the final shot lengths from it.
+| File | Holds |
+|---|---|
+| `film/core.js` | sculpting, cel shading, ink lines, lens and colour effects |
+| `film/chars.js` | Eddie, Mugon, Hibiki, drum, faces |
+| `film/sets.js` | house, Silent World, wheels, bedroom, debris, rings |
+| `film/film.js` | the 12 shots, captions |
 
 ## References (checked from still frames, on mute; audio not reviewed)
 | Video | Length | Views | What it does |
@@ -60,12 +30,11 @@ Shots 1-3 are the tight ones for a slow narrator with pauses (Script 12). Record
 
 None of the four is 3D. All rely on characters owned by others or folklore; ours are original.
 
-## Open points
-1. **Shot 1 is word for word the main reference's opening** ("One wheel picks what hunts you. The other picks what saves you."). Script 1 says never copy wording, and it is also our loop line. Also close: "Make it to morning?" / "Do you make it to morning?", and coming down for water around 3 AM.
-   - Proposed Shot 1: "Something hunts you tonight. Something else might save you."
-   - Proposed last line: "Something hunts you tonight."
-   - Proposed Shot 2 ending: "Can Eddie outlast him?"
-   - Proposed Shot 3: "Eddie comes down for milk."
-2. **Hibiki's name and power.** Kamen Rider Hibiki is an existing hero who fights monsters with a pair of drumsticks as sound weapons (Kamen Rider Wiki, Wikipedia). Script 14 asks for a change. Proposed name: Zankyo ("reverberation", meaning to be verified).
-3. **Eddie.** The channel's Eddie is a bald stick figure who always keeps his sneakers. This Eddie is a different design. The channel bible also sets Shorts to true stories, 55-65 s.
-4. Name meanings, the drum and design originality still need the Script 14 check.
+## Decisions the owner still has to confirm
+1. **Opening and loop line changed.** The scripted opening was word for word the main reference's opening, and Script 1 forbids copying wording. Used instead: "Something hunts you tonight. Something else might save you." The last whisper is "Something hunts you tonight."
+2. **Close to the reference, kept as written:** "Make it to morning?" and coming down for water around 3 AM.
+3. **Hibiki's name and power.** Kamen Rider Hibiki is an existing hero who fights monsters with drumsticks. Name kept because the owner locked it. Alternative: Zankyo ("reverberation", meaning not verified).
+4. **Eddie** is a new design, not the channel's bald stick figure, and the channel bible sets Shorts to true stories of 55-65 s.
+
+## Facts checked
+- Mugon (無言): silence, not speaking (Jisho, JapanDict). Hibiki (響き): echo, reverberation, resonance (Jisho, Nihongo Master).

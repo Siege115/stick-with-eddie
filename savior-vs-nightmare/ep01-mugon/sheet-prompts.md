@@ -1,4 +1,6 @@
-# Reference sheet prompts (Ep 1): DRAFT, nothing generated yet
+# Reference sheet prompts (Ep 1): NOT USED
+
+These were written for paid image tools. The real sheets are 3D renders in `sheets/`.
 
 Five images, 16:9, 2K, one per call. No lettering is drawn by the model; labels are added in the edit.
 

@@ -1,0 +1,444 @@
+{
+ "fps": 24,
+ "frames": 2357,
+ "dur": 98.20833333333333,
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "f0": 0,
+   "frames": 94,
+   "dur": 3.9166666666666665,
+   "lines": [
+    {
+     "text": "Something hunts you tonight.",
+     "a": 0.15,
+     "b": 1.62,
+     "who": "narrator",
+     "file": "audio/svn01/n00.wav"
+    },
+    {
+     "text": "Something else might save you.",
+     "a": 1.87,
+     "b": 3.555,
+     "who": "narrator",
+     "file": "audio/svn01/n01.wav"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "start": 3.9167,
+   "f0": 94,
+   "frames": 198,
+   "dur": 8.25,
+   "lines": [
+    {
+     "text": "Mugon.",
+     "a": 0.2,
+     "b": 1.139,
+     "who": "narrator",
+     "file": "audio/svn01/n02.wav"
+    },
+    {
+     "text": "He eats every sound you make.",
+     "a": 1.339,
+     "b": 3.071,
+     "who": "narrator",
+     "file": "audio/svn01/n03.wav"
+    },
+    {
+     "text": "Hibiki.",
+     "a": 3.421,
+     "b": 4.327,
+     "who": "narrator",
+     "file": "audio/svn01/n04.wav"
+    },
+    {
+     "text": "Her drum can break a mountain.",
+     "a": 4.527,
+     "b": 6.379,
+     "who": "narrator",
+     "file": "audio/svn01/n05.wav"
+    },
+    {
+     "text": "Make it to morning?",
+     "a": 6.679,
+     "b": 7.931,
+     "who": "narrator",
+     "file": "audio/svn01/n06.wav"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "start": 12.1667,
+   "f0": 292,
+   "frames": 210,
+   "dur": 8.75,
+   "lines": [
+    {
+     "text": "It's three thirty-three A.M.",
+     "a": 0.35,
+     "b": 2.43,
+     "who": "narrator",
+     "file": "audio/svn01/n07.wav"
+    },
+    {
+     "text": "Eddie comes down for water.",
+     "a": 2.68,
+     "b": 4.326,
+     "who": "narrator",
+     "file": "audio/svn01/n08.wav"
+    },
+    {
+     "text": "The fridge stops humming.",
+     "a": 4.676,
+     "b": 6.274,
+     "who": "narrator",
+     "file": "audio/svn01/n09.wav"
+    },
+    {
+     "text": "The clock stops ticking.",
+     "a": 6.674,
+     "b": 8.257,
+     "who": "narrator",
+     "file": "audio/svn01/n10.wav"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "start": 20.9167,
+   "f0": 502,
+   "frames": 204,
+   "dur": 8.5,
+   "lines": [
+    {
+     "text": "He drops his glass.",
+     "a": 0.45,
+     "b": 1.806,
+     "who": "narrator",
+     "file": "audio/svn01/n11.wav"
+    },
+    {
+     "text": "It shatters.",
+     "a": 2.256,
+     "b": 3.132,
+     "who": "narrator",
+     "file": "audio/svn01/n12.wav"
+    },
+    {
+     "text": "And he doesn't hear a thing.",
+     "a": 3.632,
+     "b": 5.306,
+     "who": "narrator",
+     "file": "audio/svn01/n13.wav"
+    },
+    {
+     "text": "Something behind him swallowed it.",
+     "a": 5.856,
+     "b": 7.906,
+     "who": "narrator",
+     "file": "audio/svn01/n14.wav"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "start": 29.4167,
+   "f0": 706,
+   "frames": 211,
+   "dur": 8.791666666666666,
+   "lines": [
+    {
+     "text": "He runs.",
+     "a": 0.45,
+     "b": 1.28,
+     "who": "narrator",
+     "file": "audio/svn01/n15.wav"
+    },
+    {
+     "text": "No footsteps.",
+     "a": 1.53,
+     "b": 2.704,
+     "who": "narrator",
+     "file": "audio/svn01/n16.wav"
+    },
+    {
+     "text": "He screams.",
+     "a": 3.104,
+     "b": 4.12,
+     "who": "narrator",
+     "file": "audio/svn01/n17.wav"
+    },
+    {
+     "text": "Nothing.",
+     "a": 4.42,
+     "b": 5.244,
+     "who": "narrator",
+     "file": "audio/svn01/n18.wav"
+    },
+    {
+     "text": "One more breath, and Mugon takes that too.",
+     "a": 5.744,
+     "b": 8.291,
+     "who": "narrator",
+     "file": "audio/svn01/n19.wav"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "start": 38.2083,
+   "f0": 917,
+   "frames": 134,
+   "dur": 5.583333333333333,
+   "lines": [
+    {
+     "text": "Then, one sound gets through.",
+     "a": 0.35,
+     "b": 2.055,
+     "who": "narrator",
+     "file": "audio/svn01/n20.wav"
+    },
+    {
+     "text": "A drum.",
+     "a": 2.755,
+     "b": 3.671,
+     "who": "narrator",
+     "file": "audio/svn01/n21.wav"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "start": 43.7917,
+   "f0": 1051,
+   "frames": 196,
+   "dur": 8.166666666666666,
+   "lines": [
+    {
+     "text": "She hits him with a thunderclap.",
+     "a": 0.15,
+     "b": 1.787,
+     "who": "narrator",
+     "file": "audio/svn01/n22.wav"
+    },
+    {
+     "text": "He eats it.",
+     "a": 2.287,
+     "b": 3.281,
+     "who": "narrator",
+     "file": "audio/svn01/n23.wav"
+    },
+    {
+     "text": "She hits harder.",
+     "a": 3.881,
+     "b": 5.014,
+     "who": "narrator",
+     "file": "audio/svn01/n24.wav"
+    },
+    {
+     "text": "He grows.",
+     "a": 5.814,
+     "b": 6.866,
+     "who": "narrator",
+     "file": "audio/svn01/n25.wav"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "start": 51.9583,
+   "f0": 1247,
+   "frames": 230,
+   "dur": 9.583333333333334,
+   "lines": [
+    {
+     "text": "Every strike feeds him.",
+     "a": 0.75,
+     "b": 2.268,
+     "who": "narrator",
+     "file": "audio/svn01/n26.wav"
+    },
+    {
+     "text": "Her drum cracks.",
+     "a": 2.668,
+     "b": 3.933,
+     "who": "narrator",
+     "file": "audio/svn01/n27.wav"
+    },
+    {
+     "text": "So she does the one thing no warrior does.",
+     "a": 4.433,
+     "b": 6.926,
+     "who": "narrator",
+     "file": "audio/svn01/n28.wav"
+    },
+    {
+     "text": "She stops.",
+     "a": 7.526,
+     "b": 8.671,
+     "who": "narrator",
+     "file": "audio/svn01/n29.wav"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "start": 61.5417,
+   "f0": 1477,
+   "frames": 142,
+   "dur": 5.916666666666667,
+   "lines": [
+    {
+     "text": "She puts her ear to Eddie's chest.",
+     "a": 0.35,
+     "b": 2.328,
+     "who": "narrator",
+     "file": "audio/svn01/n30.wav"
+    },
+    {
+     "text": "One sound Mugon hasn't eaten.",
+     "a": 2.928,
+     "b": 5.133,
+     "who": "narrator",
+     "file": "audio/svn01/n31.wav"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "start": 67.4583,
+   "f0": 1619,
+   "frames": 241,
+   "dur": 10.041666666666666,
+   "lines": [
+    {
+     "text": "His heartbeat.",
+     "a": 0.25,
+     "b": 1.369,
+     "who": "narrator",
+     "file": "audio/svn01/n32.wav"
+    },
+    {
+     "text": "She drums it.",
+     "a": 1.969,
+     "b": 3.011,
+     "who": "narrator",
+     "file": "audio/svn01/n33.wav"
+    },
+    {
+     "text": "He swallows it.",
+     "a": 3.511,
+     "b": 4.528,
+     "who": "narrator",
+     "file": "audio/svn01/n34.wav"
+    },
+    {
+     "text": "But it keeps coming.",
+     "a": 5.028,
+     "b": 6.268,
+     "who": "narrator",
+     "file": "audio/svn01/n35.wav"
+    },
+    {
+     "text": "And coming.",
+     "a": 6.668,
+     "b": 7.587,
+     "who": "narrator",
+     "file": "audio/svn01/n36.wav"
+    },
+    {
+     "text": "He can't finish it.",
+     "a": 8.087,
+     "b": 9.331,
+     "who": "narrator",
+     "file": "audio/svn01/n37.wav"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "start": 77.5,
+   "f0": 1860,
+   "frames": 121,
+   "dur": 5.041666666666667,
+   "lines": [
+    {
+     "text": "Every sound he ever stole comes out at once.",
+     "a": 0.25,
+     "b": 2.824,
+     "who": "narrator",
+     "file": "audio/svn01/n38.wav"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "start": 82.5417,
+   "f0": 1981,
+   "frames": 376,
+   "dur": 15.666666666666666,
+   "lines": [
+    {
+     "text": "Morning.",
+     "a": 0.9,
+     "b": 1.601,
+     "who": "narrator",
+     "file": "audio/svn01/n39.wav"
+    },
+    {
+     "text": "Birds.",
+     "a": 2.101,
+     "b": 2.873,
+     "who": "narrator",
+     "file": "audio/svn01/n40.wav"
+    },
+    {
+     "text": "Traffic.",
+     "a": 3.273,
+     "b": 3.974,
+     "who": "narrator",
+     "file": "audio/svn01/n41.wav"
+    },
+    {
+     "text": "Eddie made it.",
+     "a": 4.374,
+     "b": 5.351,
+     "who": "narrator",
+     "file": "audio/svn01/n42.wav"
+    },
+    {
+     "text": "He opens his mouth to say thank you.",
+     "a": 5.951,
+     "b": 8.159,
+     "who": "narrator",
+     "file": "audio/svn01/n43.wav"
+    },
+    {
+     "text": "Nothing comes out.",
+     "a": 8.659,
+     "b": 9.947,
+     "who": "narrator",
+     "file": "audio/svn01/n44.wav"
+    },
+    {
+     "text": "Then, from under the bed, in his own voice...",
+     "a": 10.747,
+     "b": 13.414,
+     "who": "narrator",
+     "file": "audio/svn01/n45.wav"
+    },
+    {
+     "text": "Something hunts you tonight.",
+     "a": 14.114,
+     "b": 15.608,
+     "who": "eddie",
+     "file": "audio/svn01/whisper.wav"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+<!doctype html><style>@font-face{font-family:Anton;src:url(/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}@font-face{font-family:Montserrat;font-weight:900;src:url(/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><body><script type="module">
+import{Film}from'./film.js';const q=new URLSearchParams(location.search);await document.fonts.load('400 80px Anton');await document.fonts.load('900 80px Montserrat');
+const tl=await(await fetch('timeline.json')).json();const W=+(q.get('w')||1080);const F=window.F=new Film(W,W*16/9|0,tl);window.grab=(f,qu=.93)=>F.frame(f).toDataURL('image/jpeg',qu);window.ready=1;
+</script>
