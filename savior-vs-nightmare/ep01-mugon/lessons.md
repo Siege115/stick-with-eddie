@@ -25,6 +25,10 @@
 - Keep floating paper off the line between the camera and a face.
 - Half-size lighting passes joined by depth cut render time per frame by about 40% with no visible loss.
 
+### Version 2, measured on the finished file
+1080x1920, 60 fps, 95.9 s, -14.0 LUFS, peak -1.7 dB, no black or frozen stretches. Planted feet slide under 1 cm in the walking shots; the other slides are intended (Eddie's fall, Hibiki's dive and block). Speech recognition of the finished mix matches the script, "Hibiki" included; it spells Mugon "Mugan".
+Not checked: how the music and voice sound to a human ear, and a real phone screen.
+
 ## Next time
 - Freeze the characters before starting the long render, and do not run other heavy jobs beside it.
 - Make sure old render workers are really gone before starting new ones; two sets writing the same files spoils them.
