@@ -19,13 +19,33 @@ L=[
 (12,"Morning.",.9,.5),(12,"Birds.",.9,.4),(12,"Traffic.",.9,.4),(12,"Eddie made it.",.92,.6),(12,"He opens his mouth to say thank you.",.93,.5),(12,"Nothing comes out.",.88,.8),(12,"Then, from under the bed, in his own voice...",.88,.7),
 ]
 k=Kokoro("models/kokoro-v1.0.onnx","models/voices-v1.0.bin")
-nv=k.get_voice_style("am_michael")*.55+k.get_voice_style("am_onyx")*.45   # original blend, nobody's clone
+nv="am_michael"   # the channel's narrator (same voice and speed as src/tts.py)
 def trim(x,sr):
     e=np.convolve(np.abs(x),np.ones(240)/240,'same'); i=np.where(e>e.max()*.03)[0]
     return x[max(0,i[0]-int(.02*sr)):i[-1]+int(.06*sr)]
 info=[]
+# "Hibiki" = hee-BEE-kee, three clear "ee" vowels. She is said in one breath with her next line, then split at the pause.
+HIB="hibˈiːki."; NEXT="hɜː dɹˈʌm kæn bɹˈeɪk ɐ mˈaʊntɪn."
+def split(x,sr):
+    n=int(.02*sr); e=np.array([np.sqrt((x[i:i+n]**2).mean()) for i in range(0,len(x)-n,n)]); lo=int(.3/.02); hi=int(1.5/.02)
+    q=e<e.max()*.05; best=(0,0); j=lo
+    while j<min(hi,len(q)):
+        if q[j]:
+            m=j
+            while m<len(q) and q[m]: m+=1
+            if m-j>best[1]: best=(j,m-j)
+            j=m
+        j+=1
+    c=(best[0]+best[1]//2)*n; return x[:c],x[c:]
+hib=her=None
+SLOW={"And he doesn't hear a thing.":.88,"She stops.":.86,"Nothing.":.94}
 for i,(s,t,v,p) in enumerate(L):
-    x,sr=k.create("hˈibiki.",voice=nv,speed=v,lang="en-us",is_phonemes=True) if t=="Hibiki." else k.create(t,voice=nv,speed=v,lang="en-us"); x=trim(x,sr)
+    v=SLOW.get(t,.94 if s==9 else 1.0)
+    if t=="Hibiki.":
+        x,sr=k.create(HIB+" "+NEXT,voice=nv,speed=1.0,lang="en-us",is_phonemes=True); x,her=split(x,sr)
+    elif t.startswith("Her drum can"): x=her
+    else: x,sr=k.create(t,voice=nv,speed=v,lang="en-us")
+    x=trim(x,sr)
     f=f"{out}/n{i:02d}.wav"; sf.write(f,x,sr); info.append(dict(shot=s,text=t,file=f,dur=len(x)/sr,pause=p,who="narrator"))
 # whisper: Eddie's own voice, vocal pitch replaced by breath noise (LPC envelope on noise)
 x,sr=k.create("Something hunts you tonight.",voice="am_puck",speed=.82,lang="en-us"); x=trim(x,sr)

@@ -1,0 +1,8 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><body><script type="module">
+// close-up check of joints, hands and proportions: window.sheet(name) -> [jpg,ms]
+import * as THREE from 'three';import{Post,V}from'./core.js';import*as C from'./chars.js';import{ANAT}from'./anat.js';
+const W=640,H=800;const r=new THREE.WebGLRenderer({preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;document.body.append(r.domElement);const post=new Post(r,W,H);post.u.vig.value=0;post.u.grain.value=0;const mk={e:C.makeEddie,h:C.makeHibiki},ch={};
+window.sheet=n=>{const t0=performance.now(),L=ANAT[n],cols=Math.min(4,L.length),rows=Math.ceil(L.length/cols);const o=document.createElement('canvas');o.width=W*cols;o.height=H*rows;const x=o.getContext('2d');
+ L.forEach(([who,pose,cp,ct,vh],i)=>{const s=new THREE.Scene();s.background=new THREE.Color(0x4a6070);const sun=new THREE.DirectionalLight(0xfff0e0,2.4);sun.position.set(-3,6,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-1.5,right:1.5,top:3,bottom:-2});sun.shadow.normalBias=.01;s.add(sun,new THREE.HemisphereLight(0x9fc0ff,0x6a4a55,1.1));
+  const c=ch[who]??=mk[who]();s.add(c.root);c.pose({face:{smile:.5},...pose});c.settle?.();const cam=new THREE.PerspectiveCamera(20,W/H,.05,50);const t=V(...ct),d=V(...cp).normalize().multiplyScalar(vh/2/Math.tan(10*Math.PI/180));cam.position.copy(t).add(d);cam.lookAt(t);post.render(s,cam);x.drawImage(r.domElement,(i%cols)*W,(i/cols|0)*H)});return[o.toDataURL('image/jpeg',.9),performance.now()-t0]};window.ready=1;
+</script>

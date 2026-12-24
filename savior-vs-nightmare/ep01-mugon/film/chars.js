@@ -58,14 +58,26 @@ export function drawFace(x,s,S){ // x ctx, s size, S spec+expr
   x.restore()}
 const mkFace=(rig,headGeo,S,box_)=>{const t=canvasTex(1024,1024,c=>drawFace(c,1024,S));t.generateMipmaps=true;const g=decalGeo(headGeo,{...box_,off:.0012,minN:.05});const m=new THREE.MeshToonMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,gradientMap:toon(0).gradientMap,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.13});const o=rig.attach('head',g,m,{line:0,cast:false});let last='';return e=>{const k=JSON.stringify(e);if(k==last)return;last=k;drawFace(t.userData.ctx,1024,{...S,e});t.needsUpdate=true}};
 
-// hands, authored at origin: wrist at 0, fingers toward -y, palm facing +z*side
-function handPrims(kind,s,sc=1){const P=[],k=.012*sc;const c=(a,b,r,r2=r)=>P.push(cap(V(...a).multiplyScalar(sc),V(...b).multiplyScalar(sc),r*sc,r2*sc,'h',k));
-  c([0,.01,0],[0,-.03,0],.021,.026);P.push(ell(V(0,-.052,0).multiplyScalar(sc),V(.036,.04,.02).multiplyScalar(sc),'h',.02*sc));
-  if(kind=='open'){for(let i=0;i<4;i++){const x=(i-1.5)*.019,l=[.05,.058,.055,.044][i],sp=(i-1.5)*.01;c([x,-.085,.002],[x+sp*.6,-.085-l*.55,.006],.0095,.009);c([x+sp*.6,-.085-l*.55,.006],[x+sp,-.085-l,.018],.009,.0075)}c([-.03*s,-.035,.008],[-.056*s,-.068,.02],.012,.0105);c([-.056*s,-.068,.02],[-.062*s,-.092,.03],.0105,.0085)}
-  else if(kind=='fist'){for(let i=0;i<4;i++){const x=(i-1.5)*.02;c([x,-.084,-.004],[x,-.104,.022],.0125);c([x,-.104,.022],[x,-.082,.044],.0125);c([x,-.082,.044],[x,-.06,.036],.0115)}c([-.034*s,-.035,.016],[-.02*s,-.066,.054],.013);c([-.02*s,-.066,.054],[.012*s,-.072,.056],.012,.011)}
-  else{for(let i=0;i<4;i++){const x=(i-1.5)*.019;c([x,-.085,0],[x*.9,-.112,.014],.0098);c([x*.9,-.112,.014],[x*.8,-.118,.04],.009);}c([-.03*s,-.035,.012],[-.045*s,-.062,.042],.012);c([-.045*s,-.062,.042],[-.03*s,-.085,.056],.0105,.009)}
-  return P}
-const hands=(rig,mat,sc,line=.0028)=>{const H={};for(const[n,s]of[['L',1],['R',-1]]){H[n]={};for(const k of['open','fist','grip']){const o=put(rig.B['hand'+n],sculpt(handPrims(k,-s,sc),.0065*sc),mat,{line});H[n][k]=o}}return(L,R)=>{for(const k of['open','fist','grip']){H.L[k].visible=k==L;H.R[k].visible=k==R}}};
+// hands, authored at origin: wrist at 0, fingers toward -y, palm facing +z, th = side the thumb is on (x)
+const HK={relax:{c:[[14,24,12],[20,30,16],[26,34,18],[32,38,20]],sp:.03,t:[[.05,-.05,.02],[.057,-.076,.034],[.054,-.095,.046]]},
+  open:{c:[[4,12,8],[0,10,8],[4,14,10],[8,20,12]],sp:.2,t:[[.055,-.04,.014],[.075,-.062,.02],[.088,-.08,.022]]},
+  flat:{c:[[6,8,5],[5,8,5],[6,9,5],[8,10,6]],sp:.05,t:[[.052,-.048,.016],[.062,-.074,.022],[.063,-.095,.026]]},
+  fist:{c:[[78,96,60],[82,98,60],[84,98,60],[86,98,58]],sp:-.02,t:[[.047,-.046,.03],[.03,-.074,.058],[.004,-.083,.066]]},
+  grip:{c:[[56,74,48],[60,76,48],[64,78,48],[68,80,46]],sp:0,t:[[.046,-.044,.03],[.034,-.068,.056],[.014,-.082,.068]]}};
+function handPrims(kind,th,sc=1){const P=[],K=HK[kind],v=(x,y,z)=>V(x*sc,y*sc,z*sc);const c=(a,b,r,r2,k)=>P.push(cap(a,b,r*sc,r2*sc,'h',k*sc));
+  c(v(0,.016,0),v(0,-.02,.001),.027,.0265,.02);P.push(ell(v(0,-.052,0),v(.041,.043,.0195),'h',.022*sc));P.push(ell(v(th*.026,-.036,.011),v(.019,.03,.017),'h',.016*sc));P.push(ell(v(-th*.024,-.05,.007),v(.015,.032,.015),'h',.014*sc));
+  const L=[.079,.088,.081,.062],X=[.0305,.0102,-.0105,-.0305],Y=[-.08,-.085,-.082,-.073],RR=[.0102,.0106,.01,.0088];
+  for(let i=0;i<4;i++){let p=v(th*X[i],Y[i],0),a=0;const sx=th*K.sp*(1.5-i)*.75;c(v(th*X[i]*.8,-.05,0),p,.0115,RR[i]+.0012,.008);
+    [.46,.3,.24].forEach((f,j)=>{a+=K.c[i][j]*Math.PI/180;const d=V(sx*Math.cos(a),-Math.cos(a),Math.sin(a)).normalize(),q=p.clone().addScaledVector(d,L[i]*f*sc);c(p,q,RR[i]*(1-.07*j),RR[i]*(.94-.08*j),.004);p=q})}
+  const T=K.t.map(q=>v(th*q[0],q[1],q[2])),t0=v(th*.024,-.018,.008);c(t0,T[0],.0145,.0128,.012);c(T[0],T[1],.0125,.0112,.004);c(T[1],T[2],.011,.0088,.004);return P}
+const KINDS=Object.keys(HK);
+const hands=(rig,mat,sc,line=.0022)=>{const H={};for(const[n,s]of[['L',1],['R',-1]]){H[n]={};for(const k of KINDS)H[n][k]=put(rig.B['hand'+n],sculpt(handPrims(k,s,sc),.0036*sc),mat,{line})}return(L,R)=>{for(const k of KINDS){H.L[k].visible=k==L;H.R[k].visible=k==R}}};
+// hand orientation. q.rx/ry/rz = explicit euler; else fingers follow the forearm (or q.dir) with the palm toward q.palm. The wrist never bends past 50 degrees.
+function handQ(q,s,fore){let e;if(q.rx!==undefined||q.ry!==undefined||q.rz!==undefined)e=E(q.rx||0,q.ry||0,q.rz||0);else{const d=(q.dir?V(...q.dir).normalize():fore.clone()),y=d.clone().negate(),pm=q.palm?V(...q.palm):V(-s,0,-.15);const z=pm.addScaledVector(y,-pm.dot(y)).normalize(),x=new THREE.Vector3().crossVectors(y,z);e=Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))}
+  const f=V(0,-1,0).applyQuaternion(e),an=f.angleTo(fore),mx=q.bend??.87;if(an>mx)e=Q().slerp(Q().setFromUnitVectors(f,fore),(an-mx)/an).multiply(e);return e}
+const armIK=(R,n,o,q,s)=>{R.ik('arm'+n,'fore'+n,'hand'+n,o,V(...(q.pole||[s*.5,-.3,-1])));const fore=R.pRoot('hand'+n).sub(R.pRoot('fore'+n)).normalize();const pq=R.qRoot('fore'+n);R.B['hand'+n].quaternion.copy(pq.invert().multiply(handQ(q,s,fore)))};
+// lower the pelvis until both feet can really reach their spots, so legs never stretch and feet never drag
+const legReach=(R,T)=>{let need=0;const B=R.B;for(const n of['L','R']){if(T[n].air)continue;const A=R.pRoot('leg'+n),r=R.rest,l=(r['leg'+n].distanceTo(r['shin'+n])+r['shin'+n].distanceTo(r['foot'+n]))*.992;const d=Math.min(l*.97,Math.hypot(A.x-T[n].x,A.z-T[n].z)),mx=T[n].y+Math.sqrt(l*l-d*d);need=Math.max(need,A.y-mx)}if(need>0)B.hips.position.y-=need;return need};
 
 // ================= EDDIE =================
 export function makeEddie(){
@@ -100,7 +112,7 @@ export function makeEddie(){
   for(const q of[LP,LP.map(q=>mir(q))])R.skin(q,.0115,gray,{noise:p=>.003*Math.sin(p[1]*55+p[0]*30)*Math.sin(p[2]*40+p[1]*25)});
   const foot=s=>[cap(V(s*.105,.12,-.016),V(s*.105,.06,-.02),.04,.04,'x',.03),cap(V(s*.105,.045,-.035),V(s*.112,.036,.085),.04,.036,'x',.03),ell(V(s*.113,.032,.11),V(.043,.03,.042),'x',.03)];
   R.attach('footR',sculpt(foot(-1),.008),or,{line:.0035});R.attach('footL',sculpt(foot(1),.008),blu,{line:.0035});
-  const setHands=hands(R,skin,1);
+  const setHands=hands(R,skin,1.1);
   // hair: mass of springy curls
   const r=rnd(11),gs=[];gs.push(sculpt([ell(hc.clone().add(V(0,.055,-.03)),V(.118,.105,.118),'x',.03),ell(hc.clone().add(V(0,-.02,-.075)),V(.095,.095,.06),'x',.04)],.011));
   const curl=(p,n,L,rad,tw)=>{const t=V(r()-.5,-.7+r()*.6,r()-.5).addScaledVector(n,.55).normalize(),b=v3.crossVectors(t,n).normalize().clone(),c=b.clone().cross(t),pts=[];const ph=r()*6.3;for(let i=0;i<=9;i++){const u=i/9,a=ph+u*tw,q=rad*(.5+.6*u);pts.push(p.clone().addScaledVector(t,L*u).addScaledVector(b,Math.cos(a)*q).addScaledVector(c,Math.sin(a)*q).addScaledVector(n,.012*Math.sin(u*3)))}return lock(pts,.012,.004,{seg:18,rad:6,mid:.0195})};
@@ -109,8 +121,8 @@ export function makeEddie(){
   const hair=R.attach('head',merge(gs),hairM,{line:.0035});
   const api={rig:R,root:R.root,face,setHands,hair,h:1.75,E:{},
     pose(p){R.reset();const B=R.B;const h=p.hips||{};B.hips.position.set(h.x||0,.93+(h.y||0),h.z||0);R.B.head.scale.setScalar(1.13);R.rot('hips',h.rx,h.ry,h.rz);const w=(n)=>{const q=p[n]||[0,0,0];R.rot(n,...q)};['spine','chest','neck','head'].forEach(w);
-      const f=(s,n)=>{const q=p['foot'+n]||{};R.ik('leg'+n,'shin'+n,'foot'+n,V((q.x??s*.11),(q.y??.085),(q.z??-.015)),V(...(q.pole||[s*.12,0,1])),E(q.rx||0,(q.ry??s*.15),q.rz||0))};f(1,'L');f(-1,'R');
-      const a=(s,n)=>{const q=p['hand'+n]||{};const o=V(q.x??s*.26,q.y??.93,q.z??.06);R.ik('arm'+n,'fore'+n,'hand'+n,o,V(...(q.pole||[s*.5,-.3,-1])),E(q.rx||0,q.ry||0,q.rz||0))};a(1,'L');a(-1,'R');setHands(p.hl||'open',p.hr||'open');if(p.face)face(p.face);hair.rotation.set((p.hairx||0),0,(p.hairz||0))}};
+      const T={};for(const[s,n]of[[1,'L'],[-1,'R']]){const q=p['foot'+n]||{};T[n]=Object.assign(V(q.x??s*.11,q.y??.085,q.z??-.015),{air:q.air})}api.drop=legReach(R,T);const f=(s,n)=>{const q=p['foot'+n]||{};R.ik('leg'+n,'shin'+n,'foot'+n,T[n],V(...(q.pole||[s*.12,0,1])),E(q.rx||0,(q.ry??s*.15),q.rz||0))};f(1,'L');f(-1,'R');
+      const a=(s,n)=>{const q=p['hand'+n]||{};armIK(R,n,V(q.x??s*.27,q.y??.9,q.z??.07),q,s)};a(1,'L');a(-1,'R');setHands(p.hl||'relax',p.hr||'relax');if(p.face)face(p.face);hair.rotation.set((p.hairx||0),0,(p.hairz||0))}};
   api.pose({face:{}});return api}
 
 // ================= HIBIKI =================
@@ -144,7 +156,7 @@ export function makeHibiki(){
   const LP=[ell(V(0,1.0,-.005),V(.145,.09,.112),'hips',.05),cap(V(.088,.94,0),V(.12,.53,.012),.094,.074,'legL',.05),cap(V(.12,.53,.012),V(.125,.24,-.01),.08,.05,'shinL',.045),ell(V(.122,.42,-.03),V(.062,.1,.055),'shinL',.04)];for(const q of[LP,LP.map(q=>mir(q))])R.skin(q,.0115,dark);
   const foot=s=>[cap(V(s*.125,.25,-.012),V(s*.125,.07,-.02),.044,.036,'x',.03),cap(V(s*.125,.045,-.04),V(s*.13,.034,.085),.036,.032,'x',.03),...[0,1,2,3,4].map(i=>cap(V(s*(.105+i*.0135),.024,.1),V(s*(.1+i*.0155),.018,.142-i*.009),.0125-(i>0)*.003,.011-(i>0)*.003,'x',.01))];
   for(const[s,n]of[[1,'L'],[-1,'R']]){R.attach('foot'+n,sculpt(foot(s),.0072),skin,{line:.003});const g=ringG(0,.052,.052,.011);R.attach('foot'+n,merge([g.clone().translate(s*.125,.125,-.018),g.clone().translate(s*.125,.153,-.016)]),bronze,{line:.0025})}
-  const setHands=hands(R,skin,1.12);
+  const setHands=hands(R,skin,1.2);
   // coat skirt: open front, simulated flare
   const NA=40,NV=12,sg=new THREE.PlaneGeometry(1,1,NA,NV);const st=canvasTex(2048,512,(x,w,h)=>{x.fillStyle='#2a3a8f';x.fillRect(0,0,w,h);x.save();x.beginPath();x.rect(0,300,w,190);x.clip();x.fillStyle='#1c2768';x.fillRect(0,300,w,190);x.strokeStyle='#f0b545';x.lineWidth=7;for(let r=0;r<6;r++)for(let i=-1;i<24;i++){const cx=i*92+(r%2)*46,cy=330+r*46;for(const q of[42,28,14]){x.beginPath();x.arc(cx,cy,q,Math.PI,0);x.stroke()}}x.restore();x.fillStyle='#ffb52e';x.fillRect(0,290,w,10);x.fillRect(0,492,w,20);x.fillRect(0,0,14,h);x.fillRect(w-14,0,14,h)});
   const skM=toon(0xffffff,{map:st,side:THREE.DoubleSide,rim:1.1});const skirt=put(R.root,sg,skM,{line:0});const lag={x:0,z:0,y:0};
@@ -164,14 +176,14 @@ export function makeHibiki(){
   let first=true,lastP=V();
   const api={rig:R,root:R.root,face,setHands,drum,sticks:[gl,gr],h:1.85,wind:V(),
     pose(p){R.reset();const B=R.B,h=p.hips||{};B.hips.position.set(h.x||0,1+(h.y||0),h.z||0);B.head.scale.setScalar(1.1);R.rot('hips',h.rx,h.ry,h.rz);['spine','chest','neck','head'].forEach(n=>R.rot(n,...(p[n]||[0,0,0])));
-      const f=(s,n)=>{const q=p['foot'+n]||{};R.ik('leg'+n,'shin'+n,'foot'+n,V((q.x??s*.15),(q.y??.085),(q.z??-.015)),V(...(q.pole||[s*.25,0,1])),E(q.rx||0,(q.ry??s*.25),q.rz||0))};f(1,'L');f(-1,'R');
-      const a=(s,n)=>{const q=p['hand'+n]||{};R.ik('arm'+n,'fore'+n,'hand'+n,V(q.x??s*.33,q.y??1.02,q.z??.06),V(...(q.pole||[s*.8,-.3,-1])),E(q.rx||0,q.ry||0,q.rz||0))};a(1,'L');a(-1,'R');setHands(p.hl||'fist',p.hr||'fist');if(p.face)face(p.face);drum.visible=p.drum!==false;gl.visible=gr.visible=p.sticks!==false},
+      const T={};for(const[s,n]of[[1,'L'],[-1,'R']]){const q=p['foot'+n]||{};T[n]=Object.assign(V(q.x??s*.15,q.y??.085,q.z??-.015),{air:q.air})}api.drop=legReach(R,T);const f=(s,n)=>{const q=p['foot'+n]||{};R.ik('leg'+n,'shin'+n,'foot'+n,T[n],V(...(q.pole||[s*.25,0,1])),E(q.rx||0,(q.ry??s*.25),q.rz||0))};f(1,'L');f(-1,'R');
+      const a=(s,n)=>{const q=p['hand'+n]||{};armIK(R,n,V(q.x??s*.33,q.y??1.0,q.z??.07),{pole:[s*.8,-.3,-1],...q},s)};a(1,'L');a(-1,'R');setHands(p.hl||(p.sticks===false?'relax':'grip'),p.hr||(p.sticks===false?'relax':'grip'));if(p.face)face(p.face);drum.visible=p.drum!==false;gl.visible=gr.visible=p.sticks!==false},
     reset(){first=true},
     sim(dt,t){const root=R.root;root.updateMatrixWorld(true);const hw=B=>R.B[B].getWorldPosition(V());
       // braid in world space
       const an=R.B.head.localToWorld(V(0,.11,-.15)),down=V(0,-1,0),L=.064*1.02;if(first){br.forEach((b,i)=>{b.p.copy(an).add(V(0,-L*i,-.02*Math.min(i,4)));b.v.set(0,0,0)});lastP.copy(hw('hips'));lag.x=lag.z=lag.y=0;first=false}
       const chest=R.B.chest.localToWorld(V(0,.05,-.12));const back=V(0,0,-1).applyQuaternion(root.quaternion);
-      if(drum.visible){const C=(x,y,z)=>R.B.chest.localToWorld(V(x,y,z)),sw=Math.sin(t*1.7)*.012,P=[an,C(.13,.34,-.13),C(.185,.31,.0),C(.18,.22,.15),C(.165,.05,.2),C(.15+sw,-.15,.205),C(.14+sw*2,-.4,.2),C(.14,-.9,.2)];let s=0,k=0,pos=0;br.forEach((b,i)=>{const want=i*L;while(k<P.length-2&&want>pos+P[k].distanceTo(P[k+1])){pos+=P[k].distanceTo(P[k+1]);k++}b.p.copy(P[k]).lerp(P[k+1],(want-pos)/P[k].distanceTo(P[k+1]));b.v.set(0,0,0)})}else for(let k=0;k<4;k++){const d=dt/4;br.forEach((b,i)=>{if(!i){b.p.copy(an);return}b.v.y-=11*d;b.v.addScaledVector(api.wind,d);b.v.x+=nz(t*1.1,i*.2)*.5*d;{const on=drum.visible,bk=on?Math.min(.5,.05+.06*i):.03+.004*i,dn=on?Math.max(0,i-6)*L*.95+Math.min(i,6)*L*.45:i*L*.98;const tg=an.clone().addScaledVector(back,bk);tg.y-=dn;b.v.addScaledVector(tg.sub(b.p),42*d);b.v.y+=8*d}b.v.multiplyScalar(Math.exp(-7*d));const o=b.p.clone();b.p.addScaledVector(b.v,d);const q=br[i-1].p;let e=b.p.clone().sub(q).setLength(L);b.p.copy(q).add(e);{const hb=b.p.clone().sub(an).dot(back);if(hb<.02){b.p.addScaledVector(back,.02-hb);e=b.p.clone().sub(q).setLength(L);b.p.copy(q).add(e)}}const c=b.p.clone().sub(chest);const dd=c.dot(back),lim=.04;b.v.copy(b.p).sub(o).divideScalar(d).clampLength(0,5);if(dd<lim&&c.y>-.7&&c.y<.36){b.p.addScaledVector(back,(lim-dd)*.3);const vb=b.v.dot(back);if(vb<0)b.v.addScaledVector(back,-vb)}})}
+      if(drum.visible){const C=(x,y,z)=>R.B.chest.localToWorld(V(x,y,z)),sw=Math.sin(t*1.7)*.012,P=[an,C(.13,.34,-.13),C(.185,.31,.0),C(.18,.22,.15),C(.165,.05,.2),C(.15+sw,-.15,.205),C(.14+sw*2,-.4,.2),C(.14,-.9,.2)];let s=0,k=0,pos=0;br.forEach((b,i)=>{const want=i*L;while(k<P.length-2&&want>pos+P[k].distanceTo(P[k+1])){pos+=P[k].distanceTo(P[k+1]);k++}b.p.copy(P[k]).lerp(P[k+1],(want-pos)/P[k].distanceTo(P[k+1]));b.v.set(0,0,0)})}else for(let k=0,K=Math.max(1,Math.round(dt*72));k<K;k++){const d=dt/K;br.forEach((b,i)=>{if(!i){b.p.copy(an);return}b.v.y-=11*d;b.v.addScaledVector(api.wind,d);b.v.x+=nz(t*1.1,i*.2)*.5*d;{const on=drum.visible,bk=on?Math.min(.5,.05+.06*i):.03+.004*i,dn=on?Math.max(0,i-6)*L*.95+Math.min(i,6)*L*.45:i*L*.98;const tg=an.clone().addScaledVector(back,bk);tg.y-=dn;b.v.addScaledVector(tg.sub(b.p),42*d);b.v.y+=8*d}b.v.multiplyScalar(Math.exp(-7*d));const o=b.p.clone();b.p.addScaledVector(b.v,d);const q=br[i-1].p;let e=b.p.clone().sub(q).setLength(L);b.p.copy(q).add(e);{const hb=b.p.clone().sub(an).dot(back);if(hb<.02){b.p.addScaledVector(back,.02-hb);e=b.p.clone().sub(q).setLength(L);b.p.copy(q).add(e)}}const c=b.p.clone().sub(chest);const dd=c.dot(back),lim=.04;b.v.copy(b.p).sub(o).divideScalar(d).clampLength(0,5);if(dd<lim&&c.y>-.7&&c.y<.36){b.p.addScaledVector(back,(lim-dd)*.3);const vb=b.v.dot(back);if(vb<0)b.v.addScaledVector(back,-vb)}})}
       
       br.forEach((b,i)=>{b.o.position.copy(root.worldToLocal(b.p.clone()));const n=i<NB-1?br[i+1].p:b.p.clone().add(b.p).sub(br[i-1].p);const d=root.worldToLocal(n.clone()).sub(b.o.position).negate().normalize();b.o.quaternion.setFromUnitVectors(V(0,1,0),d)});
       // skirt lag
