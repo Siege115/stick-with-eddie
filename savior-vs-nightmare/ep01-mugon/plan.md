@@ -9,12 +9,15 @@ The owner dropped the paid generators on 2026-12-24 ("just create the videos how
 Run from the repo root (needs the Kokoro and Whisper files in `models/`, and `npm i --no-save @fontsource/anton @fontsource/montserrat`).
 1. `python film/voice.py audio/svn01` : narrator and Eddie's whisper (local Kokoro voices, not clones)
 2. `python film/timeline.py audio/svn01/voice.json film/timeline.json` : shot lengths follow the voice
-3. `python film/audio.py film/timeline.json audio/svn01 audio/svn01/mix.wav` : every effect and all music, synthesised
-4. In `film/`: `node render.mjs stills <dir> 540 "4:2.5,7:4.7"` for checks, `node render.mjs film <partsdir> 1080 <worker> <workers>` for the picture (run several workers; finished parts are skipped)
-5. `film/assemble.sh <partsdir> <mix.wav> <out.mp4>`
+3. `node film/events.mjs` : footsteps and wheel stops for the sound, from the same paths the picture uses
+4. `python film/audio.py film/timeline.json audio/svn01 audio/svn01/mix.wav` : effects are synthesised; the music is our own score (`film/score.py`) played by FluidSynth with the FluidR3 GM sound bank (MIT licence; `apt install fluidsynth fluid-soundfont-gm`)
+5. In `film/`: `node motion.mjs` measures foot sliding and jumps, `node render.mjs stills <dir> 540 "4:2.5,7:4.7"` for checks, `node render.mjs film <partsdir> 1080 <worker> <workers>` for the picture (run several workers; finished parts are skipped)
+6. `film/assemble.sh <partsdir> <mix.wav> <out.mp4>`
 
 | File | Holds |
 |---|---|
+| `film/gait.js`, `film/paths.js` | planted footsteps, body paths, hit times |
+| `film/anat.html` | close-up check of hands and joints (`node shoot.mjs anat.html <dir> body hands`) |
 | `film/core.js` | sculpting, cel shading, ink lines, lens and colour effects |
 | `film/chars.js` | Eddie, Mugon, Hibiki, drum, faces |
 | `film/sets.js` | house, Silent World, wheels, bedroom, debris, rings |

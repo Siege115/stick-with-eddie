@@ -15,6 +15,16 @@
 - Big sets need props moved out of the camera's path (stairs and doors blocked half the fight).
 - The voice reads "Hibiki" badly from plain spelling. Feed it phonemes.
 
+## Version 2, from the owner's notes on version 1
+- Poses held for two frames against a camera moving every frame look like lag. Animate every frame, at 60 fps.
+- Never move a body without moving its feet. Steps are planned from the path, planted feet stay locked to the floor, and a script measures the slide.
+- Hands need five separate fingers and a wrist that cannot bend past what a wrist can do.
+- Someone on a bed must press on the mattress. Sitting on the edge reads better than legs under a blanket.
+- Use the channel's own voice from the start (Kokoro am_michael, speed 1.0).
+- Intense music works because of the silence around it. The score is cut dead each time Mugon eats a sound.
+- Keep floating paper off the line between the camera and a face.
+- Half-size lighting passes joined by depth cut render time per frame by about 40% with no visible loss.
+
 ## Next time
 - Freeze the characters before starting the long render, and do not run other heavy jobs beside it.
 - Make sure old render workers are really gone before starting new ones; two sets writing the same files spoils them.
