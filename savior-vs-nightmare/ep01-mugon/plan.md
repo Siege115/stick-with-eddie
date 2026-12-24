@@ -50,8 +50,22 @@ Sheet and keyframe retries are 1.75 each and not included.
 
 Shots 1-3 are the tight ones for a slow narrator with pauses (Script 12). Record narration first, then set the final shot lengths from it.
 
+## References (checked from still frames, on mute; audio not reviewed)
+| Video | Length | Views | What it does |
+|---|---|---|---|
+| spintilldawn (main) | 83 s | 2.5M | Flat 2D. Matchup at 5.7 s, house at 15 s, savior about 38 s, "You made it" about 70 s. About 24 cuts. |
+| cursed.cells | 621 s | 7.7M | Painted 2D, a 10-minute film with a live survival-chance meter. |
+| novaalabs | 85 s | 485K | Flat 2D, same structure as the main reference. |
+| dr.zynexxx | 93 s | 54K | Flat 2D, uses existing anime characters. |
+
+None of the four is 3D. All rely on characters owned by others or folklore; ours are original.
+
 ## Open points
-1. **Hibiki's name and power.** Kamen Rider Hibiki is an existing hero who fights monsters with taiko drums and drumsticks; Symphogear's lead, Hibiki Tachibana, uses sound powers. From memory, to be verified. Script 14 asks for a change when a character reads as someone else's.
-2. **Eddie.** The channel's Eddie is a bald stick figure who always keeps his sneakers. This Eddie is a different design. The channel bible also sets Shorts to true stories, 55-65 s.
-3. **References.** The TikTok videos have not been watched.
+1. **Shot 1 is word for word the main reference's opening** ("One wheel picks what hunts you. The other picks what saves you."). Script 1 says never copy wording, and it is also our loop line. Also close: "Make it to morning?" / "Do you make it to morning?", and coming down for water around 3 AM.
+   - Proposed Shot 1: "Something hunts you tonight. Something else might save you."
+   - Proposed last line: "Something hunts you tonight."
+   - Proposed Shot 2 ending: "Can Eddie outlast him?"
+   - Proposed Shot 3: "Eddie comes down for milk."
+2. **Hibiki's name and power.** Kamen Rider Hibiki is an existing hero who fights monsters with a pair of drumsticks as sound weapons (Kamen Rider Wiki, Wikipedia). Script 14 asks for a change. Proposed name: Zankyo ("reverberation", meaning to be verified).
+3. **Eddie.** The channel's Eddie is a bald stick figure who always keeps his sneakers. This Eddie is a different design. The channel bible also sets Shorts to true stories, 55-65 s.
 4. Name meanings, the drum and design originality still need the Script 14 check.
