@@ -19,3 +19,10 @@
 - Freeze the characters before starting the long render, and do not run other heavy jobs beside it.
 - Make sure old render workers are really gone before starting new ones; two sets writing the same files spoils them.
 - The first line of a trend is the most copied part. Write our own from the start.
+
+## Quality check (Script 14), final cut
+Scored by eye from extracted frames, 1-10: S1 8, S2 9, S3 8, S4 9, S5 8, S6 8, S7 8, S8 8, S9 9, S10 8, S11 8, S12 9.
+S6 (too dark) and S8 (Hibiki too small at "She stops") first scored 7 and were redone once.
+Measured: 1080x1920, 24 fps, 98.2 s, -14.0 LUFS, peak -1.9 dB, no frozen stretches. Speech recognition of the mix matched the script except the name "Hibiki".
+Length is 98 s against a 92 s target because the narrator needs the pauses.
+Not checked: how it sounds to a human ear, and a real phone screen.
